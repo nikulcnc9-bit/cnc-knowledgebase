@@ -1,41 +1,40 @@
-# Website
+# CNC Knowledgebase – Documentation Website
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+This repository contains the source code for the CNC Internal Knowledgebase, built using Docusaurus 2.
+Developers can run the documentation site locally on Windows for development and updates.
 
-## Installation
+## Prerequisites
 
-```bash
-yarn
-```
+Make sure you have the following installed:
 
-## Local Development
+## 1. Node.js (Recommended: LTS version)
 
-```bash
-yarn start
-```
-
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-## Build
+Download from: https://nodejs.org/
+To confirm installation:
 
 ```bash
-yarn build
+node -v
+npm -v
 ```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
+## 2. Clone the Repository
 
 ```bash
-USE_SSH=true yarn deploy
+git clone https://github.com/nikulcnc9-bit/cnc-knowledgebase.git
 ```
-
-Not using SSH:
+Move into the project folder:
 
 ```bash
-GIT_USER=<Your GitHub username> yarn deploy
+cd cnc-knowledgebase
 ```
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+## 3. Install Dependencies
+
+```bash
+npm install
+```
+
+## 4. Start the Project (Local Development)
+
+```bash
+npm run start
+```
