@@ -2,46 +2,37 @@
 sidebar_position: 1
 ---
 
-# Tutorial Intro
+# Introduction
 
-Let's discover **Docusaurus in less than 5 minutes**.
+Welcome to the **Code and Core Documentation Portal**.
 
-## Getting Started
+## What is CNC-Knowledgebase?
 
-Get started by **creating a new site**.
+Code and Core Knowledgebase is a centralized documentation portal created to help users quickly find clear, reliable, and well-organized information across different technologies, tools, and workflows. It serves as a single reference point for teams working on critical tasks, making it easier to access guides, solutions, and best practices without wasting time searching through scattered resources.
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+## Why this portal matters
 
-### What you'll need
+When teams work on important or time-sensitive tasks, finding the right information fast is essential. This document portal helps by:
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+- providing technology-wise documentation in a structured format
+- reducing time spent searching for references and instructions
+- supporting developers, testers, and support teams with consistent information
+- making it easier to learn, review, and follow best practices
+- improving productivity during critical project work
 
-## Generate a new site
+## What you can find here
 
-Generate a new Docusaurus site using the **classic template**.
+The Code and Core portal can include documentation for:
 
-The classic template will automatically be added to your project after you run the command:
+- frontend technologies
+- backend services
+- APIs and integrations
+- deployment and environment setup
+- debugging and troubleshooting steps
+- project-specific workflows and standards
 
-```bash
-npm init docusaurus@latest my-website classic
-```
+## Getting started
 
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
+Use the navigation on the left to explore the available documents. Each section is organized to help you find the right topic quickly and continue your work with confidence.
 
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
-
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+This portal will continue to grow as new technologies, processes, and project needs are added.
