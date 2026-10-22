@@ -2,6 +2,8 @@
 title: UI/UX Standards Guide
 description: A reusable reference for setting up any new industry project in Figma.
 sidebar_position: 1
+pagination_prev: development/code-review-checklist
+pagination_next: html/design-system-template
 ---
 
 # UI/UX Standards Guide

@@ -1,5 +1,9 @@
 ---
 sidebar_position: 1
+title: WordPress Admin Panel Guide
+description: Navigate the WordPress admin area to manage pages, posts, media, and site content.
+pagination_prev: html/design-system-template
+pagination_next: wordpress/checklist
 ---
 
 # WordPress Admin Panel Guide

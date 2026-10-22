@@ -1,5 +1,7 @@
 ---
 sidebar_position: 3
+pagination_prev: development/how-to-use
+pagination_next: development/coding-guidelines
 ---
 
 # How to contribute?

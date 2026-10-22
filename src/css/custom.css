@@ -1,3 +1,26 @@
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../../static/fonts/google-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../../static/fonts/google-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /**
  * Any CSS included here will be global. The classic template
  * bundles Infima by default. Infima is a CSS framework designed to
@@ -6,29 +29,357 @@
 
 /* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #9b65fd;          /* Primary */
-  --ifm-color-primary-light: #b3cefe;    /* Light */
-  --ifm-color-primary-dark: #6a65f6;     /* Dark */
+  --ifm-navbar-height: 4.25rem;
+  --ifm-font-family-base: 'Google Sans', Arial, sans-serif;
+  --ifm-heading-font-family: 'Google Sans', Arial, sans-serif;
+  --ifm-color-primary: #6540a8;
+  --ifm-color-primary-light: #7652ba;
+  --ifm-color-primary-dark: #51328d;
 
   /* Optional: auto-generate lighter/darker variants based on your main colors */
-  --ifm-color-primary-lighter: #c9dbff;
-  --ifm-color-primary-lightest: #e6f1ff;
-  --ifm-color-primary-darker: #5a55d8;
-  --ifm-color-primary-darkest: #463fa8;
+  --ifm-color-primary-lighter: #8a6bc2;
+  --ifm-color-primary-lightest: #b7a2df;
+  --ifm-color-primary-darker: #46287e;
+  --ifm-color-primary-darkest: #351c66;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
+/* Give the site header clearer spacing and a more deliberate brand hierarchy. */
+.navbar {
+  padding-inline: clamp(0.75rem, 2vw, 1.75rem);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  box-shadow: 0 0.2rem 0.75rem rgb(34 23 54 / 5%);
+}
+
+.navbar__inner {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.navbar__brand {
+  gap: 0.7rem;
+  margin-right: 0.9rem;
+}
+
+.navbar__logo {
+  height: 2.65rem;
+}
+
+.navbar__logo img {
+  width: auto;
+  height: 100%;
+}
+
+.navbar__title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.navbar__items {
+  gap: 0.35rem;
+}
+
+.navbar__link {
+  border-radius: 0.45rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.navbar__link:hover {
+  color: var(--ifm-color-primary-dark);
+  background: color-mix(in srgb, var(--ifm-color-primary) 10%, transparent);
+  text-decoration: none;
+}
+
+.navbar__link:focus-visible,
+.navbar__brand:focus-visible {
+  outline: 3px solid var(--ifm-color-primary-light);
+  outline-offset: 3px;
+}
+
+@media (max-width: 996px) {
+  .navbar {
+    padding-inline: 0.5rem;
+  }
+
+  .navbar__logo {
+    height: 2.35rem;
+  }
+}
+
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #9b65fd;          /* Keep same brand color */
-  --ifm-color-primary-light: #b3cefe;    /* Light */
-  --ifm-color-primary-dark: #6a65f6;     /* Dark */
+  --ifm-color-primary: #bda2f2;
+  --ifm-color-primary-light: #cbb7f5;
+  --ifm-color-primary-dark: #a98be9;
 
   /* Optional darker-mode variants */
-  --ifm-color-primary-lighter: #a783ff;
-  --ifm-color-primary-lightest: #cbb4ff;
-  --ifm-color-primary-darker: #5c4fc9;
-  --ifm-color-primary-darkest: #473ca0;
+  --ifm-color-primary-lighter: #d9cbf8;
+  --ifm-color-primary-lightest: #eee8fc;
+  --ifm-color-primary-darker: #8a6bc2;
+  --ifm-color-primary-darkest: #7652ba;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Focused reading styles for the long HTML design-system reference. */
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) {
+  --html-doc-accent: var(--ifm-color-primary);
+  --html-doc-soft: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--ifm-background-color));
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown h1 {
+  max-width: 18ch;
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown h2 {
+  margin-top: 3.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown h3 {
+  margin-top: 2rem;
+  color: var(--html-doc-accent);
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown blockquote {
+  margin: 1.5rem 0 2.25rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-inline-start: 4px solid var(--html-doc-accent);
+  border-radius: 0.65rem;
+  background: var(--html-doc-soft);
+  color: var(--ifm-font-color-base);
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.25rem 0 2rem;
+  overflow-x: auto;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown table th {
+  background: var(--html-doc-soft);
+  color: var(--ifm-font-color-base);
+  font-weight: 700;
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown table th,
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown table td {
+  min-width: 7rem;
+  padding: 0.75rem 0.9rem;
+  border-color: var(--ifm-color-emphasis-200);
+  vertical-align: top;
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--ifm-color-emphasis-100) 48%, transparent);
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown pre {
+  margin-block: 1.25rem 2rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.65rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(20 12 35 / 6%);
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown :not(pre) > code {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.3rem;
+  background: var(--html-doc-soft);
+  color: var(--ifm-color-primary-dark);
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .table-of-contents__link {
+  line-height: 1.45;
+}
+
+body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .table-of-contents__link--active {
+  color: var(--html-doc-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 996px) {
+  body:has(.theme-doc-sidebar-menu a[href='/docs/html/design-system-template'][aria-current='page']) .theme-doc-markdown table {
+    font-size: 0.85rem;
+  }
+}
+
+/* Give every generated category index a clear landing-page layout. */
+body:has([class*='generatedIndexPage_']) [class*='docMainContainer_'] .container {
+  max-width: none;
+  width: 100%;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+body:has([class*='generatedIndexPage_']) [class*='docMainContainer_'] [class*='generatedIndexPage_'] {
+  width: 100%;
+  max-width: 82rem !important;
+  margin-inline: auto;
+}
+
+[class*='generatedIndexPage_'] > header {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 88% 15%, rgb(189 162 242 / 24%), transparent 34%),
+    linear-gradient(118deg, #21143a 0%, #35205d 58%, #4c2e7b 100%);
+  color: #fff;
+  box-shadow: 0 1rem 2.5rem rgb(35 21 60 / 14%);
+}
+
+[class*='generatedIndexPage_'] > header::after {
+  position: absolute;
+  right: -4rem;
+  bottom: -10rem;
+  width: 19rem;
+  height: 19rem;
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgb(255 255 255 / 4%), 0 0 0 4rem rgb(255 255 255 / 3%);
+  content: '';
+  pointer-events: none;
+}
+
+[class*='generatedIndexPage_'] > header h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+[class*='generatedIndexPage_'] > header p {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: rgb(255 255 255 / 82%);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+[class*='generatedIndexPage_'] article > section.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-inline: 0;
+}
+
+[class*='generatedIndexPage_'] article > section.row > article {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+
+[class*='generatedIndexPage_'] section.row a.card {
+  display: flex;
+  min-height: 12.5rem;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.85rem;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 0.35rem 1rem rgb(35 21 60 / 5%);
+  text-decoration: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+[class*='generatedIndexPage_'] section.row a.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ifm-color-primary-light);
+  box-shadow: 0 0.8rem 1.8rem rgb(35 21 60 / 12%);
+}
+
+[class*='generatedIndexPage_'] section.row h2[class*='cardTitle_'] {
+  margin: 0 0 0.65rem;
+  color: var(--ifm-font-color-base);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+[class*='generatedIndexPage_'] section.row p[class*='cardDescription_'] {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+[class*='generatedIndexPage_'] nav.pagination-nav {
+  display: none;
+}
+
+[class*='generatedIndexPage_'] section.row a.card:focus-visible {
+  outline: 3px solid var(--ifm-color-primary-light);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  [class*='generatedIndexPage_'] article > section.row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  [class*='generatedIndexPage_'] article > section.row {
+    grid-template-columns: 1fr;
+  }
+
+  [class*='generatedIndexPage_'] section.row a.card {
+    min-height: 0;
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='generatedIndexPage_'] section.row a.card {
+    transition: none;
+  }
+
+  [class*='generatedIndexPage_'] section.row a.card:hover {
+    transform: none;
+  }
+}
+
+/* Keep documentation pages focused on the article instead of a permanent rail. */
+html.docs-doc-page aside[class*='docSidebarContainer'] {
+  display: none !important;
+}
+
+@media (min-width: 997px) {
+  html.docs-doc-page main[class*='docMainContainer'] {
+    max-width: 100%;
+  }
 }

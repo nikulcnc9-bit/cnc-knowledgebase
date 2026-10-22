@@ -1,8 +1,8 @@
 {
-  "label": "Figma Design Standards",
-  "position": 6,
-  "link": {
-    "type": "generated-index",
-    "description": "UI/UX and Figma design standards for creating consistent, industry-ready product designs."
-  }
+    "position": 2,
+    "label": "Design",
+    "link": {
+        "type": "generated-index",
+        "description": "Figma standards and reusable guidance for accessible, consistent interface design."
+    }
 }

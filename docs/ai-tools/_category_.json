@@ -1,0 +1,8 @@
+{
+  "label": "AI Tools",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "A category-wise directory of AI tools for research, development, design, writing, and media creation."
+  }
+}

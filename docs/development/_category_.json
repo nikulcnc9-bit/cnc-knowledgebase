@@ -1,0 +1,8 @@
+{
+  "label": "Development",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Coding conventions, Git workflow, review checklists, contribution steps, and portal guidance."
+  }
+}

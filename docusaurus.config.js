@@ -6,6 +6,43 @@
 
 import {themes as prismThemes} from 'prism-react-renderer';
 
+const siteUrl = process.env.DOCUSAURUS_URL || 'http://localhost:3000';
+const baseUrl = process.env.DOCUSAURUS_BASE_URL || '/';
+
+if (
+  process.env.NODE_ENV === 'production' &&
+  process.env.DOCUSAURUS_BUILD_MODE !== 'local'
+) {
+  const missing = [
+    ['DOCUSAURUS_URL', process.env.DOCUSAURUS_URL],
+    ['DOCUSAURUS_BASE_URL', process.env.DOCUSAURUS_BASE_URL],
+  ].filter(([, value]) => !value).map(([name]) => name);
+
+  if (missing.length > 0) {
+    throw new Error(`Set ${missing.join(' and ')} before building for production.`);
+  }
+}
+
+try {
+  const parsedSiteUrl = new URL(siteUrl);
+  if (
+    !['http:', 'https:'].includes(parsedSiteUrl.protocol) ||
+    parsedSiteUrl.pathname !== '/' ||
+    parsedSiteUrl.search ||
+    parsedSiteUrl.hash ||
+    parsedSiteUrl.username ||
+    parsedSiteUrl.password
+  ) {
+    throw new Error('Value must be an HTTP(S) origin without credentials, path, query, or fragment.');
+  }
+} catch {
+  throw new Error(`DOCUSAURUS_URL must be an absolute HTTP(S) URL. Received: ${siteUrl}`);
+}
+
+if (!baseUrl.startsWith('/') || !baseUrl.endsWith('/')) {
+  throw new Error('DOCUSAURUS_BASE_URL must start and end with /.');
+}
+
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 /** @type {import('@docusaurus/types').Config} */
@@ -19,14 +56,10 @@ const config = {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
-  // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  url: siteUrl,
+  baseUrl,
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
+  // Used by the Docusaurus deployment command for this repository.
   organizationName: 'nikulcnc9-bit', // Usually your GitHub org/user name.
   projectName: 'cnc-knowledgebase', // Usually your repo name.
 
@@ -47,26 +80,8 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/nikulcnc9-bit/cnc-knowledgebase',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/nikulcnc9-bit/cnc-knowledgebase',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -77,8 +92,6 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
       colorMode: {
         respectPrefersColorScheme: true,
       },
@@ -93,9 +106,12 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
             position: 'left',
-            label: 'Tutorials',
+            label: 'Documentation',
           },
-          // {to: '/blog', label: 'Blog', position: 'left'},
+          {
+            type: 'search',
+            position: 'right',
+          },
           {
             href: 'https://github.com/nikulcnc9-bit/cnc-knowledgebase',
             label: 'GitHub',
@@ -105,7 +121,7 @@ const config = {
       },
       footer: {
         style: 'light',
-        copyright: `Copyright © ${new Date().getFullYear()} Code and core. All rights reserved.`,
+        copyright: `Copyright (c) ${new Date().getFullYear()} Code and Core. All rights reserved.`,
       },
       prism: {
         theme: prismThemes.github,

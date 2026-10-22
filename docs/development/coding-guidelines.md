@@ -1,5 +1,7 @@
 ---
 sidebar_position: 4
+pagination_prev: development/how-to-contribute
+pagination_next: development/git-workflow
 ---
 
 # Coding Guidelines

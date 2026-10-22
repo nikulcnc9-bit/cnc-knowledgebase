@@ -1,0 +1,138 @@
+.search {
+  position: relative;
+  width: min(19rem, 24vw);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.input {
+  width: 100%;
+  height: 2.55rem;
+  padding: 0.55rem 0.85rem 0.55rem 2.45rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 0.88rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.input::placeholder {
+  color: var(--ifm-color-emphasis-600);
+}
+
+.input:focus {
+  border-color: var(--ifm-color-primary-light);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ifm-color-primary) 20%, transparent);
+}
+
+.searchIcon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0.78rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--ifm-color-emphasis-700);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.searchIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.results {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  width: min(25rem, 90vw);
+  max-height: min(70vh, 30rem);
+  overflow: auto;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.8rem;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 1rem 2.5rem rgb(20 12 35 / 18%);
+}
+
+.resultList {
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+}
+
+.resultLink {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.8rem;
+  border-radius: 0.55rem;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.resultLink:hover,
+.resultLink:focus-visible {
+  outline: none;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.resultTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.resultDescription {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.noResults {
+  margin: 0;
+  padding: 1rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.86rem;
+}
+
+.searchHint {
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 996px) {
+  .search {
+    width: 100%;
+  }
+
+  .results {
+    position: static;
+    width: 100%;
+    max-height: 50vh;
+    margin-top: 0.55rem;
+    box-shadow: none;
+  }
+}

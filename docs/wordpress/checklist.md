@@ -2,6 +2,8 @@
 sidebar_position: 2
 title: WordPress Checklist
 description: Comprehensive pre-delivery, post-deployment, and WooCommerce checklists for WordPress sites.
+pagination_prev: wordpress/admin-panel-guide
+pagination_next: wordpress/theme-development-guide
 ---
 
 # WordPress Site Checklist
