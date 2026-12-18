@@ -8,7 +8,7 @@ pagination_next: wordpress/admin-panel-guide
 
 # Blog heading tag guidelines
 
-Use heading tags only for the post title, the sections of the article, and the related posts section at the end. Everything else on the page is navigation, promotion or information, and uses `p`, `ul`, `nav`, `aside` or `button`.
+Use heading tags only for the post title and the sections of the article. Everything else, including related posts or articles anywhere on the page, is navigation, promotion or information, and uses `p`, `ul`, `nav`, `aside` or `button`.
 
 ## The rule in short
 
@@ -27,9 +27,9 @@ H1  Post title (once per page)
     H2  Main section
     H2  FAQs (if the post has them)
         H3  Question
-    H2  Related posts (end of page)
-        H3  Post card title
 ```
+
+Related posts or articles are not part of this outline, even at the end of the page.
 
 ## Where to use a heading
 
@@ -41,8 +41,6 @@ H1  Post title (once per page)
 | Detail inside an `H3` | `H4`, rarely | Only for long, technical posts |
 | FAQ section title | `H2` | A real section of the article |
 | Each FAQ question | `H3` | Belongs to the FAQ section |
-| Related posts title, end of page | `H2` | Starts a separate section after the article ends |
-| Card titles in that section | `H3` with a link inside | Each names one post in the section |
 
 ## Where not to use a heading
 
@@ -54,7 +52,7 @@ H1  Post title (once per page)
 | “Table of contents” label | `p` inside `nav` | Labels a navigation list |
 | Table of contents items | `ul` with links | Headings here would duplicate every `H2` |
 | AI summary or quick read label | `p` | A short extra, not part of the article’s argument |
-| Related posts box in the middle of the article | `aside`, with `p` for the title and plain links | A heading here makes the next paragraphs look like part of the box |
+| Related posts or articles, in the middle or at the end of the page | `aside`, with `p` for the title and `ul` with links, or `p` for each card title | Not part of this article; in the middle, a heading also makes the next paragraphs look like part of the box |
 | CTA banner or demo form title | `p` for text, `a` or `button` for the action | Promotion, not article content |
 | Newsletter sign-up | `p` and `form` | Promotion, repeated across the site |
 | Share buttons | `p` and `button` | A page tool |
@@ -66,7 +64,7 @@ H1  Post title (once per page)
 | Previous and next article links | `nav`, `p` and links | Navigation |
 | Footer column titles | `p` inside `nav` | Same on every page |
 
-The accessibility guidance from W3C does allow headings in sidebars and footers, as long as their level stays the same on every page ([W3C headings tutorial](https://www.w3.org/WAI/tutorials/page-structure/headings/)). We use `p` with a labelled `nav` or `aside` so the outline contains only the article and related posts.
+The accessibility guidance from W3C does allow headings in sidebars and footers, as long as their level stays the same on every page ([W3C headings tutorial](https://www.w3.org/WAI/tutorials/page-structure/headings/)). We use `p` with a labelled `nav` or `aside` so the outline contains only the article.
 
 ## What Google says about headings
 
@@ -84,7 +82,7 @@ Google does not penalise a page for having headings in the wrong place. The cost
 | Several `H1`s or competing large titles | Google may show the wrong title in results | The main topic is unclear |
 | No `H2`s in a long article | Fewer clear signals about what each part covers | The post is hard to scan |
 | Headings on sidebar, CTA and footer text | No penalty, but headings unrelated to the topic surround the article | Screen reader users must pass them to find the article’s sections |
-| Related posts heading in the middle of the article | No penalty, but the outline is misleading | Text after the box appears to belong to it |
+| Headings on related posts or articles, in the middle or at the end | No penalty, but titles of other posts enter this article’s outline | In the middle, text after the box appears to belong to it; screen reader users meet other posts’ titles among the article’s sections |
 | Skipped levels, such as `H2` to `H6` | No ranking effect | Screen reader users may think a section is missing |
 | Heading chosen for its font size | No direct effect, but the outline stops matching the content | Navigation by heading becomes unreliable |
 | Bold text used as a fake heading | The text is not marked as a section title | Missing from heading navigation |
@@ -150,13 +148,13 @@ Keep the visual design unchanged by moving heading styles onto classes such as `
     <a href="/contact">Talk to us</a>
   </div>
 
-  <!-- End of page: headings needed -->
-  <section aria-labelledby="related-title">
-    <h2 id="related-title">Related posts</h2>
-    <article>
-      <h3><a href="/post-url">Post title</a></h3>
-    </article>
-  </section>
+  <!-- Related posts, end of page: no headings -->
+  <aside aria-labelledby="related-title">
+    <p id="related-title" class="box-title">Related posts</p>
+    <ul>
+      <li><a href="/post-url" class="card-title">Post title</a></li>
+    </ul>
+  </aside>
 </main>
 
 <footer>
@@ -175,8 +173,7 @@ Keep the visual design unchanged by moving heading styles onto classes such as `
 
 - [ ] The page has one `H1`, and it is the post title
 - [ ] The logo, menu, table of contents, sidebar, CTAs, tag lists and footer have no heading tags
-- [ ] Related boxes inside the article use `p` and links
-- [ ] The related posts section at the end uses `H2`, with `H3` card titles
+- [ ] Related posts or articles, in the middle or at the end of the page, use `p` and links, with no heading tags
 - [ ] Hidden mobile copies and popups follow the same rules; a popup dialog may keep its own title as a heading
 - [ ] Headings appear in the rendered HTML in Search Console’s URL Inspection tool
 
