@@ -124,7 +124,7 @@ function HomepageHeader() {
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>
             <span className={styles.eyebrowMark} aria-hidden="true" />
-            Code &amp; Core / Internal documentation
+            Code and Core / Internal documentation
           </p>
           <Heading as="h1" className={styles.heroTitle}>
             Your next clear answer starts here.
@@ -159,7 +159,7 @@ export default function Home() {
   return (
     <Layout
       title="Knowledge Base"
-      description="Practical WordPress, Figma, and developer guides for Code & Core teams.">
+      description="Practical WordPress, Figma, and developer guides for Code and Core teams.">
       <HomepageHeader />
       <main className={styles.main}>
         <section className={clsx('container', styles.topics)} aria-labelledby="topics-heading">
