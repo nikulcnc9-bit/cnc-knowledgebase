@@ -375,14 +375,18 @@
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 
 .contributeButton:hover {
   border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary);
-  background: var(--ifm-color-primary-lightest);
+  color: #fff;
+  background: var(--ifm-color-primary);
   text-decoration: none;
+}
+
+:global([data-theme='dark']) .contributeButton:hover {
+  color: #1b1230;
 }
 
 @media (max-width: 996px) {

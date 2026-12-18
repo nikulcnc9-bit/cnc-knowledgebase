@@ -47,6 +47,7 @@ const categories = [
     href: '/docs/category/html--css',
     links: [
       {label: 'Design system template', href: '/docs/html/design-system-template'},
+      {label: 'Blog heading tag guidelines', href: '/docs/html/blog-heading-tag-guidelines'},
     ],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

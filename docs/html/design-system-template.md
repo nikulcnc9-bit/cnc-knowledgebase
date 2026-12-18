@@ -3,7 +3,7 @@ title: HTML Design System Template
 description: Reusable Figma-based worksheet for documenting an HTML project's design system.
 sidebar_position: 1
 pagination_prev: figma-design-standards/figma-design-standards-guide
-pagination_next: wordpress/admin-panel-guide
+pagination_next: html/blog-heading-tag-guidelines
 ---
 
 # [Project Name] — Design System
